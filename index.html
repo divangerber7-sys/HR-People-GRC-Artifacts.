@@ -1,0 +1,831 @@
+
+<style>
+.portfolio-disclaimer{position:sticky;top:0;z-index:9999;width:100%;background:#7A1F1F;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;padding:10px 16px;box-sizing:border-box;text-align:center;border-bottom:3px solid #4a1212}
+.portfolio-disclaimer strong{font-weight:700}
+.portfolio-disclaimer a{color:#ffffff;text-decoration:underline;font-weight:700}
+@media (max-width:640px){.portfolio-disclaimer{font-size:12px;padding:10px 12px}}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.mr{text-align:right;}.mn{font-size:12px;font-weight:500;}.mt{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.5rem;}.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}
+.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sec{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:160px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.step:last-child{border-bottom:none;}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--color-background-primary);border:1.5px solid #C4933F;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.sb{flex:1;}.st{font-size:12px;font-weight:500;margin-bottom:2px;}
+.sd{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}.at{font-size:12px;font-weight:500;margin-bottom:2px;}.ad{font-size:11px;line-height:1.5;}
+.aw{background:var(--color-background-warning);}.aw .abar{background:var(--color-text-warning);}.aw .at,.aw .ad{color:var(--color-text-warning);}
+.ai{background:var(--color-background-info);}.ai .abar{background:var(--color-text-info);}.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}.as2 .abar{background:var(--color-text-success);}.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.ad2{background:var(--color-background-danger);}.ad2 .abar{background:var(--color-text-danger);}.ad2 .at,.ad2 .ad{color:var(--color-text-danger);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}.pbg{background:var(--color-text-success);}.pba{background:var(--color-text-warning);}.pbr{background:var(--color-text-danger);}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.chk:last-child{border-bottom:none;}
+.ci{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;font-weight:500;margin-top:1px;}
+.cy{background:var(--color-background-success);color:var(--color-text-success);}
+.cn{background:var(--color-background-danger);color:var(--color-text-danger);}
+.cp{background:var(--color-background-warning);color:var(--color-text-warning);}
+.cb2{flex:1;}.ctl{font-size:12px;font-weight:500;}.cds{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.5;}
+.person-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
+.p-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;margin-bottom:8px;}
+.p-name{font-size:13px;font-weight:500;}.p-role{font-size:10px;color:#854F0B;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px;}
+.p-detail{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.kpi-target{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.kpi-target:last-child{border-bottom:none;}
+.kpi-icon{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.ki-g{background:var(--color-text-success);}.ki-a{background:var(--color-text-warning);}.ki-r{background:var(--color-text-danger);}
+.kpi-body{flex:1;}
+.kpi-name{font-size:12px;font-weight:500;}
+.kpi-desc{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.4;}
+.training-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.training-row:last-child{border-bottom:none;}
+.tr-cat{font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#854F0B;width:90px;flex-shrink:0;padding-top:2px;}
+.tr-body{flex:1;}
+.tr-title{font-size:12px;font-weight:500;}
+.tr-desc{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.4;}
+.onboard-phase{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin-bottom:10px;}
+.op-title{font-size:12px;font-weight:500;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;}
+.op-body{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.score-bar-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.score-bar-row:last-child{border-bottom:none;}
+.score-label{font-size:12px;flex:1;}
+.score-pct{font-family:var(--font-mono);font-size:11px;width:36px;text-align:right;flex-shrink:0;}
+.score-bar-wrap{width:100px;height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.score-fill{height:6px;border-radius:3px;background:#C4933F;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HR and People artifacts — complete index — job descriptions, CPD register, succession plan, performance scorecards, training needs analysis, GRC onboarding pack, staffing adequacy assessment — T. Mahlangu Head of GRC</h2>
+
+<div>
+<div class="portfolio-disclaimer">
+  ⚠ <strong>Fictional company &amp; data — independent portfolio exercise by Divan Gerber.</strong>
+  "Group Holdings (Pty) Ltd" and all individuals named throughout are simulated for demonstration purposes.
+  Not a role held or real employer information.
+  <a href="#about-this-portfolio">Read more</a>
+</div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">DG</div>
+    <div>
+      <div class="bn">HR and people artifacts — complete index</div>
+      <div class="bsub">H-01 to H-07 · Job descriptions · CPD · Succession · Scorecards · TNA · Onboarding · Adequacy</div>
+    </div>
+  </div>
+  <div class="mr"><div class="mn">T. Mahlangu</div><div class="mt">Head of GRC</div></div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showHR('index')">Full index</div>
+  <div class="nt" onclick="showHR('jobdescs')">Job descriptions</div>
+  <div class="nt" onclick="showHR('cpd')">CPD register</div>
+  <div class="nt" onclick="showHR('succession')">Succession plan</div>
+  <div class="nt" onclick="showHR('scorecards')">Performance scorecards</div>
+  <div class="nt" onclick="showHR('tna')">Training needs analysis</div>
+  <div class="nt" onclick="showHR('onboarding')">Onboarding pack</div>
+  <div class="nt" onclick="showHR('adequacy')">Staffing adequacy</div>
+</div>
+
+<!-- INDEX -->
+<div id="hr-index" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">HR and people artifact index</div>
+      <div class="ps">Documents H-01 to H-07 · Owner: T. Mahlangu / HR Director · FSCA fit and proper · FAIS obligations · GRC team of 7 (1 vacancy)</div>
+    </div>
+    <span class="bdg bg2">7 artifacts</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">GRC headcount</div><div class="mv">7</div><div class="md dn">1 vacancy — AML Analyst</div></div>
+    <div class="met"><div class="ml">F&amp;P compliance</div><div class="mv">75%</div><div class="md dn">1 CPD shortfall — Aug 25</div></div>
+    <div class="met"><div class="ml">Succession gaps</div><div class="mv">2</div><div class="md dn">MLCO and Compliance Offr</div></div>
+    <div class="met"><div class="ml">Avg training hours</div><div class="mv">28h</div><div class="md">Target 30h per person</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">HR artifact master register</span><span class="bdg bn2">All 7 documents</span></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Artifact</th><th>Owner</th><th>Approval</th><th>Review cycle</th><th>Last reviewed</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-01</td><td>GRC job descriptions — all 7 roles with competency framework</td><td>T. Mahlangu / HR</td><td>CEO</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bs">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-02</td><td>CPD tracking register — all GRC staff</td><td>T. Mahlangu</td><td>GRC Committee</td><td>Quarterly</td><td>Jun 2025</td><td><span class="bdg bw">1 shortfall — Aug 2025</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-03</td><td>Succession planning document — all GRC roles</td><td>T. Mahlangu / HR</td><td>ARC</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bw">2 critical gaps identified</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-04</td><td>GRC performance scorecards — FY 2025</td><td>T. Mahlangu / HR</td><td>CEO</td><td>Annual + mid-year</td><td>Jan 2025</td><td><span class="bdg bs">Active — mid-year review Jul 2025</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-05</td><td>Training needs analysis — FY 2025</td><td>T. Mahlangu / HR</td><td>CEO</td><td>Annual</td><td>Nov 2024</td><td><span class="bdg bs">Complete — training plan active</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-06</td><td>GRC onboarding pack — new hire template</td><td>T. Mahlangu / HR</td><td>CEO</td><td>Annual + on each hire</td><td>Jan 2025</td><td><span class="bdg bs">Current — ready for AML Analyst</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">H-07</td><td>Staffing adequacy assessment — FY 2025</td><td>T. Mahlangu</td><td>ARC</td><td>Annual</td><td>Jan 2025</td><td><span class="bdg bw">Vacancy impacts adequacy rating</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">GRC team — full roster and status</span></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
+        <div class="person-card">
+          <div class="p-av" style="background:var(--color-background-info);color:var(--color-text-info);">DG</div>
+          <div class="p-name">T. Mahlangu</div>
+          <div class="p-role">Head of GRC</div>
+          <div class="p-detail">LLB · PGDip · 15yr · RE1+RE5 · CPD 32/30hr · KI approved</div>
+          <div style="margin-top:6px;"><span class="bdg bs">F&amp;P compliant</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-av" style="background:var(--color-background-info);color:var(--color-text-info);">TM</div>
+          <div class="p-name">Thabo Mokoena</div>
+          <div class="p-role">Risk Manager</div>
+          <div class="p-detail">BCom · CRM · 9yr · ISO 31000 recert Sep 2025</div>
+          <div style="margin-top:6px;"><span class="bdg bs">On track</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-av" style="background:var(--color-background-info);color:var(--color-text-info);">NP</div>
+          <div class="p-name">Naledi Pieterse</div>
+          <div class="p-role">Compliance Officer</div>
+          <div class="p-detail">BComLaw · CISA · 7yr · RE5 · CPD 28/30hr — 2hrs gap</div>
+          <div style="margin-top:6px;"><span class="bdg bw">CPD shortfall</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-av" style="background:var(--color-background-info);color:var(--color-text-info);">KD</div>
+          <div class="p-name">Kagiso Dlamini</div>
+          <div class="p-role">MLCO</div>
+          <div class="p-detail">BCom · ACAMS · 6yr · CPD 30/30hr · KI approved</div>
+          <div style="margin-top:6px;"><span class="bdg bs">F&amp;P compliant</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-av" style="background:#EAF3DE;color:#3B6D11;">SM</div>
+          <div class="p-name">Sibongile Mthembu</div>
+          <div class="p-role">Governance Analyst</div>
+          <div class="p-detail">BCom Law · 4yr · Policy mgmt · Board pack prep</div>
+          <div style="margin-top:6px;"><span class="bdg bs">On track</span></div>
+        </div>
+        <div class="person-card" style="border-color:var(--color-border-warning);border-style:dashed;">
+          <div class="p-av" style="background:var(--color-background-warning);color:var(--color-text-warning);">?</div>
+          <div class="p-name" style="color:var(--color-text-warning);">AML Analyst — vacancy</div>
+          <div class="p-role">Target Q3 2025</div>
+          <div class="p-detail">BCom / LLB · 2+yr AML · ACAMS preferred · Role approved</div>
+          <div style="margin-top:6px;"><span class="bdg bw">Recruiting</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">People risk indicators</span></div>
+      <div class="kpi-target">
+        <div class="kpi-icon ki-r"></div>
+        <div class="kpi-body">
+          <div class="kpi-name">AML Analyst vacancy — MLCO at 110% capacity</div>
+          <div class="kpi-desc">Kagiso Dlamini carrying AML Analyst duties. Risk of burnout and FSCA adequacy concern if not filled by Sep 2025.</div>
+        </div>
+      </div>
+      <div class="kpi-target">
+        <div class="kpi-icon ki-r"></div>
+        <div class="kpi-body">
+          <div class="kpi-name">No qualified acting MLCO backup exists</div>
+          <div class="kpi-desc">If Kagiso departs suddenly, the Group would have no FSCA-approved MLCO. Emergency: external interim provider identified (Deloitte).</div>
+        </div>
+      </div>
+      <div class="kpi-target">
+        <div class="kpi-icon ki-a"></div>
+        <div class="kpi-body">
+          <div class="kpi-name">Naledi Pieterse — 2 CPD hours outstanding</div>
+          <div class="kpi-desc">FSCA-accredited webinar booked 15 Aug 2025. Must be resolved before 31 Aug 2025 to avoid FSCA notification.</div>
+        </div>
+      </div>
+      <div class="kpi-target">
+        <div class="kpi-icon ki-a"></div>
+        <div class="kpi-body">
+          <div class="kpi-name">Head of GRC at 95% capacity</div>
+          <div class="kpi-desc">T. Mahlangu is carrying strategic oversight plus daily operational GRC load. GRC platform will automate significant workload by Q2 2026.</div>
+        </div>
+      </div>
+      <div class="kpi-target">
+        <div class="kpi-icon ki-g"></div>
+        <div class="kpi-body">
+          <div class="kpi-name">Zero GRC staff turnover in FY 2025</div>
+          <div class="kpi-desc">No resignations or exits to date. Team stability is a significant programme asset. Retention risk monitored quarterly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOB DESCRIPTIONS -->
+<div id="hr-jobdescs" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC job descriptions and competency framework</div>
+      <div class="ps">Document H-01 · Version 2.0 · Owner: T. Mahlangu / HR · CEO approved · January 2025 · All 7 roles including vacancy · FSCA fit and proper aligned</div>
+    </div>
+    <span class="bdg bs">Current — Jan 2025</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Role architecture overview</span></div>
+    <table class="tbl">
+      <thead><tr><th>Role</th><th>Grade</th><th>Reports to</th><th>FSCA KI required</th><th>Min qualification</th><th>Min experience</th><th>CPD requirement</th></tr></thead>
+      <tbody>
+        <tr><td>Head of GRC</td><td>Executive</td><td>CEO / ARC (functional)</td><td><span class="bdg bs">Yes — RE1 + RE5</span></td><td>LLB or BCom Law + PGDip</td><td>10yr GRC, 5yr senior</td><td>30hr / year</td></tr>
+        <tr><td>Risk Manager</td><td>Senior manager</td><td>Head of GRC</td><td><span class="bdg bn2">No</span></td><td>BCom Risk Mgmt or equivalent</td><td>7yr risk management</td><td>20hr / year</td></tr>
+        <tr><td>Compliance Officer</td><td>Senior manager</td><td>Head of GRC</td><td><span class="bdg bs">Yes — RE5</span></td><td>BComLaw or LLB</td><td>5yr compliance, financial services</td><td>30hr / year</td></tr>
+        <tr><td>MLCO / AML Officer</td><td>Senior manager</td><td>Head of GRC</td><td><span class="bdg bs">Yes — RE5 + FICA s42A</span></td><td>BCom Finance or Law + ACAMS</td><td>5yr AML / FICA</td><td>30hr / year</td></tr>
+        <tr><td>Governance Analyst</td><td>Middle manager</td><td>Head of GRC</td><td><span class="bdg bn2">No</span></td><td>BCom Law or equivalent</td><td>3yr governance or legal</td><td>10hr / year</td></tr>
+        <tr><td>Risk Analyst (×2)</td><td>Professional</td><td>Risk Manager</td><td><span class="bdg bn2">No</span></td><td>BCom or relevant degree</td><td>2yr risk or compliance</td><td>10hr / year</td></tr>
+        <tr><td>AML Analyst (vacancy)</td><td>Professional</td><td>MLCO</td><td><span class="bdg bn2">No (initially)</span></td><td>BCom or LLB</td><td>2yr AML, ACAMS preferred</td><td>15hr / year</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Competency framework — full matrix</span></div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:150px;">Competency</th>
+            <th>Head GRC</th>
+            <th>Risk Mgr</th>
+            <th>Comp Offr</th>
+            <th>MLCO</th>
+            <th>Gov Analyst</th>
+            <th>Analyst</th>
+            <th>AML Analyst</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Regulatory knowledge</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Expert (FICA)</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Advanced (AML)</td></tr>
+          <tr><td>Risk methodology</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Foundational</td></tr>
+          <tr><td>Stakeholder engagement</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Foundational</td></tr>
+          <tr><td>Report writing</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td></tr>
+          <tr><td>AML / FICA</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Advanced</td></tr>
+          <tr><td>Data analysis</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Advanced</td></tr>
+          <tr><td>Leadership</td><td style="text-align:center;font-size:11px;">Expert</td><td style="text-align:center;font-size:11px;">Advanced</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Intermediate</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Foundational</td><td style="text-align:center;font-size:11px;">Foundational</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Head of GRC — detailed KPIs</span></div>
+      <div class="sec">Compliance and regulatory</div>
+      <div class="kpi-target"><div class="kpi-icon ki-g"></div><div class="kpi-body"><div class="kpi-name">Group compliance score ≥ 95%</div><div class="kpi-desc">Reported quarterly to ARC. Current: 94% — 1pp below target. Q3 2025 remediation in progress.</div></div></div>
+      <div class="kpi-target"><div class="kpi-icon ki-g"></div><div class="kpi-body"><div class="kpi-name">100% on-time regulatory submissions</div><div class="kpi-desc">All FSCA, SARB, FIC filings. Current: 100% — target being maintained.</div></div></div>
+      <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">Zero material regulatory breaches</div><div class="kpi-desc">Zero tolerance target. Current: 0 material breaches FY 2025. 1 minor breach (FICA CDD) — self-reported and remediated.</div></div></div>
+      <div class="sec">Risk management</div>
+      <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">Critical risks ≤ 2 by Q4 2025</div><div class="kpi-desc">Current: 3 critical risks. Target: close cyber IRP risk (Jul 2025) to reduce to 2.</div></div></div>
+      <div class="kpi-target"><div class="kpi-icon ki-g"></div><div class="kpi-body"><div class="kpi-name">100% of critical risks have treatment plans</div><div class="kpi-desc">Current: 100% — all 3 critical risks have named owners and documented treatment plans.</div></div></div>
+      <div class="sec">People and programme</div>
+      <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">AML Analyst vacancy filled Q3 2025</div><div class="kpi-desc">Current: actively recruiting. Vacancy increases MLCO workload to 110% and creates succession risk.</div></div></div>
+      <div class="kpi-target"><div class="kpi-icon ki-g"></div><div class="kpi-body"><div class="kpi-name">Board GRC report satisfaction ≥ 4.0/5</div><div class="kpi-desc">Current: 4.1/5 per FY 2024 board evaluation. GRC reporting rated as one of the strongest areas.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CPD REGISTER -->
+<div id="hr-cpd" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">CPD tracking register</div>
+      <div class="ps">Document H-02 · Owner: T. Mahlangu · Quarterly update · FSCA Board Notice 194 of 2017 · CISA · IRM / IRMSA · ACAMS · 1 shortfall — remediation Aug 2025</div>
+    </div>
+    <span class="bdg bw">1 shortfall — Aug 2025</span>
+  </div>
+
+  <div class="alrt aw">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Naledi Pieterse — CPD shortfall requires urgent resolution</div>
+      <div class="ad">Naledi requires 2 additional CPD hours before 31 August 2025 to maintain full FSCA Key Individual approval and CISA membership in good standing. An FSCA-accredited webinar has been booked for 15 August 2025. T. Mahlangu will update FSCA records within 5 business days of completion. If not resolved by 31 August, GRC must notify the FSCA of the temporary shortfall — a potentially embarrassing regulatory disclosure that must be avoided.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">FY 2025 CPD register — all GRC staff</span></div>
+    <table class="tbl">
+      <thead><tr><th>Name</th><th>Role</th><th>CPD bodies</th><th>Annual requirement</th><th>Hours to date</th><th>Remaining</th><th>Year-end deadline</th><th>Upcoming activities</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>T. Mahlangu</td><td>Head of GRC</td><td>FSCA / CISA</td><td>30 hrs</td>
+          <td style="font-family:var(--font-mono);">32</td><td style="font-family:var(--font-mono);color:var(--color-text-success);">0 — exceeded</td>
+          <td>31 Dec 2025</td><td>COFI briefing Jul (4h done), cyber induction Sep (4h planned)</td>
+          <td><span class="bdg bs">Compliant</span></td>
+        </tr>
+        <tr>
+          <td>Thabo Mokoena</td><td>Risk Manager</td><td>IRM / IRMSA</td><td>20 hrs + recertification</td>
+          <td style="font-family:var(--font-mono);">18</td><td style="font-family:var(--font-mono);">2 + recert</td>
+          <td>Sep 2025 (recert)</td><td>ISO 31000 recertification course booked Sep 2025 (16h)</td>
+          <td><span class="bdg bw">On track</span></td>
+        </tr>
+        <tr>
+          <td>Naledi Pieterse</td><td>Compliance Officer</td><td>FSCA / CISA</td><td>30 hrs</td>
+          <td style="font-family:var(--font-mono);">28</td><td style="font-family:var(--font-mono);color:var(--color-text-danger);">2 — urgent</td>
+          <td>31 Aug 2025</td><td>FSCA-accredited webinar booked 15 Aug 2025 (2h)</td>
+          <td><span class="bdg bw">Shortfall</span></td>
+        </tr>
+        <tr>
+          <td>Kagiso Dlamini</td><td>MLCO</td><td>FSCA / ACAMS</td><td>30 hrs</td>
+          <td style="font-family:var(--font-mono);">30</td><td style="font-family:var(--font-mono);color:var(--color-text-success);">0 — met</td>
+          <td>31 Dec 2025</td><td>ACAMS annual conference Aug 2025 (8h) for additional buffer</td>
+          <td><span class="bdg bs">Compliant</span></td>
+        </tr>
+        <tr>
+          <td>Sibongile Mthembu</td><td>Governance Analyst</td><td>Internal / IoDSA</td><td>10 hrs</td>
+          <td style="font-family:var(--font-mono);">14</td><td style="font-family:var(--font-mono);color:var(--color-text-success);">0 — exceeded</td>
+          <td>31 Dec 2025</td><td>King IV workshop Nov 2025 (4h additional)</td>
+          <td><span class="bdg bs">Exceeding target</span></td>
+        </tr>
+        <tr>
+          <td>Risk Analyst 1</td><td>Risk Analyst</td><td>Internal</td><td>10 hrs</td>
+          <td style="font-family:var(--font-mono);">12</td><td style="font-family:var(--font-mono);color:var(--color-text-success);">0 — met</td>
+          <td>31 Dec 2025</td><td>King IV workshop Nov 2025 (4h)</td>
+          <td><span class="bdg bs">Compliant</span></td>
+        </tr>
+        <tr>
+          <td>Risk Analyst 2</td><td>Risk Analyst</td><td>Internal</td><td>10 hrs</td>
+          <td style="font-family:var(--font-mono);">9</td><td style="font-family:var(--font-mono);">1</td>
+          <td>31 Dec 2025</td><td>FICA refresher Jul 2025 (2h done). On track.</td>
+          <td><span class="bdg bs">On track</span></td>
+        </tr>
+        <tr>
+          <td>AML Analyst (new hire)</td><td>AML Analyst</td><td>ACAMS (target)</td><td>15 hrs (pro-rated)</td>
+          <td style="font-family:var(--font-mono);">—</td><td style="font-family:var(--font-mono);">—</td>
+          <td>Pro-rated from start date</td><td>ACAMS enrolment within 3 months of hire. CPD plan issued at onboarding.</td>
+          <td><span class="bdg bn2">Vacancy</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">FY 2025 approved CPD activities — full calendar</span></div>
+    <table class="tbl">
+      <thead><tr><th>Activity</th><th>Participants</th><th>CPD hours</th><th>Date</th><th>Body</th><th>Cost</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>FSCA COFI Act regulatory briefing</td><td>T. Mahlangu, Naledi Pieterse</td><td>4h each</td><td>Jul 2025</td><td>FSCA / CISA</td><td>R4,800</td><td><span class="bdg bs">Completed</span></td></tr>
+        <tr><td>FICA annual refresher — GRC team</td><td>All GRC staff (7)</td><td>2h each</td><td>Jul 2025</td><td>Internal / FIC</td><td>Internal cost</td><td><span class="bdg bs">Completed</span></td></tr>
+        <tr><td>FSCA-accredited CPD webinar (Naledi)</td><td>Naledi Pieterse</td><td>2h</td><td>15 Aug 2025</td><td>FSCA</td><td>R1,200</td><td><span class="bdg bw">Booked</span></td></tr>
+        <tr><td>ACAMS annual AML conference</td><td>Kagiso Dlamini</td><td>8h</td><td>Aug 2025</td><td>ACAMS</td><td>R18,500</td><td><span class="bdg bw">Registered</span></td></tr>
+        <tr><td>ISO 31000 recertification course</td><td>Thabo Mokoena</td><td>16h</td><td>Sep 2025</td><td>IRM / IRMSA</td><td>R22,000</td><td><span class="bdg bw">Booked</span></td></tr>
+        <tr><td>Board cyber risk induction — GRC participation</td><td>T. Mahlangu</td><td>4h</td><td>Sep 2025</td><td>Internal</td><td>Internal cost</td><td><span class="bdg bn2">Planned</span></td></tr>
+        <tr><td>King IV governance workshop</td><td>All GRC staff (7)</td><td>4h each</td><td>Nov 2025</td><td>IoDSA / CISA</td><td>R28,000</td><td><span class="bdg bn2">Planned</span></td></tr>
+        <tr><td>ACAMS enrolment — AML Analyst (new hire)</td><td>New AML Analyst</td><td>24h (exam prep)</td><td>Within 3 months of hire</td><td>ACAMS</td><td>R14,000</td><td><span class="bdg bn2">Pending hire</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SUCCESSION -->
+<div id="hr-succession" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Succession planning document</div>
+      <div class="ps">Document H-03 · Owner: T. Mahlangu / HR · ARC reviewed · January 2025 · 2 critical gaps — MLCO and Compliance Officer · Cross-training programme initiated</div>
+    </div>
+    <span class="bdg bd">2 critical gaps</span>
+  </div>
+
+  <div class="alrt ad2">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Critical succession risk — MLCO and Compliance Officer</div>
+      <div class="ad">Both the MLCO (Kagiso Dlamini) and the Compliance Officer (Naledi Pieterse) are FSCA Key Individuals. If either departed suddenly, the Group would have no qualified acting replacement in those regulated roles — a direct FSCA licence condition and FICA s42A compliance breach. This is the most material people risk in the entire GRC programme. The AML Analyst hire and internal cross-training of Risk Analyst 2 are the primary mitigants. An external interim provider (Deloitte Risk Advisory) has been identified as emergency backup coverage.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Succession map — all GRC roles</span></div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Incumbent</th>
+          <th>Succession risk</th>
+          <th>Immediate cover (0–3 months)</th>
+          <th>Medium-term successor (3–12 months)</th>
+          <th>Long-term pipeline (1–3 years)</th>
+          <th>Gap rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Head of GRC</td><td>T. Mahlangu</td><td><span class="bdg bd">High — key person</span></td>
+          <td>Naledi Pieterse acting (limited to compliance scope) + Deloitte interim for risk and governance functions</td>
+          <td>External hire — senior GRC manager with 8yr+ experience. 3-month recruitment cycle.</td>
+          <td>Thabo Mokoena — develop over 3 years through targeted risk, governance, and regulatory exposure. Formal development plan to be created Q4 2025.</td>
+          <td><span class="bdg bw">Partial — interim identified</span></td>
+        </tr>
+        <tr>
+          <td>Risk Manager</td><td>Thabo Mokoena</td><td><span class="bdg bw">Medium</span></td>
+          <td>Risk Analyst 1 (acting) — 70% of role capability. Can handle register maintenance and reporting. Major incidents would need escalation to T. Mahlangu.</td>
+          <td>Risk Analyst 1 with 6-month accelerated development programme — additional training on risk appetite, scenario analysis, and Board reporting.</td>
+          <td>External hire at analyst level to strengthen bench depth. Graduate intake considered for FY 2027.</td>
+          <td><span class="bdg bs">Adequate</span></td>
+        </tr>
+        <tr>
+          <td>Compliance Officer</td><td>Naledi Pieterse</td><td><span class="bdg bd">Critical — FSCA KI role</span></td>
+          <td>No qualified internal acting Compliance Officer available. Deloitte Risk Advisory identified as emergency external interim. FSCA must be notified of acting arrangements.</td>
+          <td>AML Analyst (once hired and ACAMS certified in 12 months) could cover compliance monitoring tasks only. Not a KI substitute.</td>
+          <td>Risk Analyst 2 enrolled in BCom Law upgrade and FSCA RE5 pathway. Target: KI-eligible in 2 years. Formal development plan created Jan 2026.</td>
+          <td><span class="bdg bd">Critical gap</span></td>
+        </tr>
+        <tr>
+          <td>MLCO</td><td>Kagiso Dlamini</td><td><span class="bdg bd">Critical — FICA designated role</span></td>
+          <td>No qualified acting MLCO available internally. Deloitte Risk Advisory engaged as emergency provider — can deploy an ACAMS-certified MLCO within 48 hours.</td>
+          <td>AML Analyst (once hired and in post 12 months) — enrol in ACAMS and build toward MLCO eligibility. Kagiso to mentor actively.</td>
+          <td>AML Analyst → MLCO progression over 2–3 years if performance warrants. External hire considered if internal candidate not ready.</td>
+          <td><span class="bdg bd">Critical gap</span></td>
+        </tr>
+        <tr>
+          <td>Governance Analyst</td><td>Sibongile Mthembu</td><td><span class="bdg bs">Low</span></td>
+          <td>Risk Analyst 1 or 2 can cover policy administration and board pack coordination for up to 3 months with some disruption.</td>
+          <td>Graduate hire — can be trained to role standard within 6 months.</td>
+          <td>No formal pipeline needed at this stage given low risk rating. Review if Sibongile signals departure intent.</td>
+          <td><span class="bdg bs">Adequate</span></td>
+        </tr>
+        <tr>
+          <td>Risk Analyst (×2)</td><td>Two analysts</td><td><span class="bdg bs">Low</span></td>
+          <td>Remaining analyst absorbs workload with reduced output. GRC platform will reduce manual burden significantly from Q2 2026.</td>
+          <td>Graduate hire — typical 3-month recruitment and 3-month onboarding cycle.</td>
+          <td>Develop one analyst toward Risk Manager track as succession pipeline for Thabo Mokoena.</td>
+          <td><span class="bdg bs">Adequate</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Succession action plan — FY 2025 priorities</span></div>
+    <div class="two" style="margin-bottom:0;">
+      <div>
+        <div class="sec">Immediate actions (Q3 2025)</div>
+        <div class="kpi-target"><div class="kpi-icon ki-r"></div><div class="kpi-body"><div class="kpi-name">Formalise Deloitte interim agreement</div><div class="kpi-desc">T. Mahlangu to confirm standing arrangement with Deloitte Risk Advisory for emergency MLCO and Compliance Officer cover. SLA: deployment within 48 hours. Cost: pre-agreed day rate.</div></div></div>
+        <div class="kpi-target"><div class="kpi-icon ki-r"></div><div class="kpi-body"><div class="kpi-name">AML Analyst hire — accelerate</div><div class="kpi-desc">Shortlist to CEO by 31 Jul 2025. Interviews Aug 2025. Offer Sep 2025. This single hire materially reduces MLCO succession risk.</div></div></div>
+        <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">Risk Analyst 2 — FSCA RE5 pathway</div><div class="kpi-desc">T. Mahlangu to sponsor Risk Analyst 2's RE5 exam registration by Sep 2025 as first step toward Compliance Officer eligibility.</div></div></div>
+      </div>
+      <div>
+        <div class="sec">Medium-term actions (Q4 2025 – Q2 2026)</div>
+        <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">Thabo Mokoena — Head of GRC development plan</div><div class="kpi-desc">Formal individual development plan for Thabo as long-term Head of GRC successor. Includes Board-level presentation exposure, regulatory engagement secondment, and GRC leadership training. To be created by T. Mahlangu by Q4 2025.</div></div></div>
+        <div class="kpi-target"><div class="kpi-icon ki-a"></div><div class="kpi-body"><div class="kpi-name">AML Analyst ACAMS enrolment</div><div class="kpi-desc">New AML Analyst to be enrolled in ACAMS within 3 months of hire. Kagiso Dlamini to mentor. ACAMS exam target: within 12 months of hire. Progression toward MLCO eligibility: 2–3 years.</div></div></div>
+        <div class="kpi-target"><div class="kpi-icon ki-g"></div><div class="kpi-body"><div class="kpi-name">Cross-training programme — formalise</div><div class="kpi-desc">Document cross-training obligations for all GRC roles. Each team member must be able to cover at least one other role for up to 30 days. Knowledge transfer sessions scheduled monthly from Q4 2025.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERFORMANCE SCORECARDS -->
+<div id="hr-scorecards" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC performance scorecards — FY 2025</div>
+      <div class="ps">Document H-04 · Owner: T. Mahlangu / HR · CEO approved · Annual objective setting Jan 2025 · Mid-year review Jul 2025 · Year-end review Jan 2026</div>
+    </div>
+    <span class="bdg bs">Active — mid-year review Jul 2025</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Scorecards are GRC-specific and performance-linked</div>
+      <div class="ad">Each GRC team member has a scorecard aligned to their job description KPIs and the broader GRC programme objectives. Scorecards are approved by T. Mahlangu and reviewed with HR. The Head of GRC scorecard is approved by the CEO. GRC objectives are built into the Group remuneration policy — strong GRC performance contributes to variable pay where applicable. Per King IV, remuneration must not incentivise excessive risk-taking.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">T. Mahlangu — Head of GRC scorecard</span><span class="bdg bn2">Mid-year assessment — July 2025</span></div>
+    <table class="tbl">
+      <thead><tr><th>Objective</th><th>Weight</th><th>Measure</th><th>Target</th><th>Mid-year actual</th><th>Score</th><th>Rating</th></tr></thead>
+      <tbody>
+        <tr><td>Maintain group compliance score</td><td>20%</td><td>Compliance monitoring score</td><td>≥ 95%</td><td>94%</td><td style="font-family:var(--font-mono);">90%</td><td><span class="bdg bw">Near target</span></td></tr>
+        <tr><td>Regulatory submissions — on time</td><td>15%</td><td>% submissions filed by deadline</td><td>100%</td><td>100%</td><td style="font-family:var(--font-mono);">100%</td><td><span class="bdg bs">Achieved</span></td></tr>
+        <tr><td>Critical risk reduction</td><td>15%</td><td>Critical risks open at year-end</td><td>≤ 2 by Dec 2025</td><td>3 (target: progress)</td><td style="font-family:var(--font-mono);">75%</td><td><span class="bdg bw">In progress</span></td></tr>
+        <tr><td>GRC team — AML Analyst hire</td><td>10%</td><td>Hire completed by Q3 2025</td><td>Sep 2025</td><td>Shortlist ready Jul 2025</td><td style="font-family:var(--font-mono);">80%</td><td><span class="bdg bw">On track</span></td></tr>
+        <tr><td>GRC platform RFP issued</td><td>10%</td><td>RFP to market by Aug 2025</td><td>Aug 2025</td><td>Preparation complete</td><td style="font-family:var(--font-mono);">85%</td><td><span class="bdg bs">On track</span></td></tr>
+        <tr><td>Board evaluation — GRC score</td><td>10%</td><td>Board satisfaction with GRC reporting</td><td>≥ 4.0/5</td><td>4.1/5 (FY2024 eval)</td><td style="font-family:var(--font-mono);">100%</td><td><span class="bdg bs">Achieved</span></td></tr>
+        <tr><td>POPIA compliance progress</td><td>10%</td><td>PIIAs complete by Oct 2025</td><td>7 of 7 BUs</td><td>3 of 7 complete</td><td style="font-family:var(--font-mono);">70%</td><td><span class="bdg bw">In progress</span></td></tr>
+        <tr><td>Team CPD and development</td><td>10%</td><td>All KIs F&amp;P compliant by year-end</td><td>100%</td><td>75% (1 shortfall)</td><td style="font-family:var(--font-mono);">80%</td><td><span class="bdg bw">On track</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:10px;padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;font-weight:500;">Mid-year overall score</span>
+      <span style="font-family:var(--font-mono);font-size:16px;font-weight:500;">85%</span>
+      <span class="bdg bs">On track for strong year-end performance</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Team scorecard structure — all roles</span></div>
+    <table class="tbl">
+      <thead><tr><th>Role</th><th>Primary objectives (70%)</th><th>Development objectives (20%)</th><th>Values and conduct (10%)</th></tr></thead>
+      <tbody>
+        <tr><td>Risk Manager</td><td>Risk register completeness, KRI monitoring, BU register quality, stress test completion</td><td>ISO 31000 recertification, BU relationships, data analytics skills</td><td>Collaboration, accuracy, escalation culture</td></tr>
+        <tr><td>Compliance Officer</td><td>Compliance score, submission timeliness, monitoring programme execution, regulatory change management</td><td>CPD completion, CISA participation, COFI readiness contribution</td><td>Integrity, regulatory engagement quality, team support</td></tr>
+        <tr><td>MLCO</td><td>CDD compliance rate, STR timeliness, sanctions screening uptime, training completion rate</td><td>ACAMS CPD, FIC engagement quality, AML Analyst mentoring</td><td>Diligence, confidentiality, no-blame escalation culture</td></tr>
+        <tr><td>Governance Analyst</td><td>Policy library currency, board pack quality and timeliness, COI register maintenance, King IV register</td><td>Professional development — IoDSA engagement, GRC platform training</td><td>Attention to detail, deadline management, stakeholder service</td></tr>
+        <tr><td>Risk Analyst</td><td>Risk register maintenance, KRI data quality, BU register support, incident logging</td><td>RE5 exam progress (Analyst 2), data analytics skills development</td><td>Accuracy, curiosity, professional development commitment</td></tr>
+        <tr><td>AML Analyst (new hire)</td><td>CDD file quality, sanctions screening support, STR investigation support, training coordination</td><td>ACAMS exam completion within 12 months</td><td>Confidentiality, integrity, escalation without hesitation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TRAINING NEEDS ANALYSIS -->
+<div id="hr-tna" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Training needs analysis — FY 2025</div>
+      <div class="ps">Document H-05 · Owner: T. Mahlangu / HR · Completed November 2024 · Training plan active · Budget: R280K allocated · 8 training activities planned</div>
+    </div>
+    <span class="bdg bs">Complete — plan active</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">TNA methodology</span></div>
+      <div class="blk">
+        <div class="bt2">How the TNA was conducted</div>
+        <div class="bb">Annual TNA completed each November for the following year. Process: (1) T. Mahlangu reviews each role's competency framework against current skill level. (2) Individual discussions with each team member about career goals and perceived gaps. (3) Regulatory change horizon scanned to identify emerging training needs. (4) CPD requirements mapped and shortfalls identified. (5) Training plan compiled, budget estimated, and submitted to HR and CEO for approval by December.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Categories of training need</div>
+        <div class="bb">Mandatory regulatory (CPD obligations and FSCA requirements), technical skills (new regulations, emerging risk areas), professional development (career progression, leadership), and organisational (GRC platform, process changes). Budget prioritises mandatory and technical ahead of development.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">FY 2025 specific drivers</div>
+        <div class="bb">COFI Act — all compliance staff need awareness training. FATF mutual evaluation — MLCO and MLCO-backup training required. GRC platform — all team members will need system training in FY 2026. Cyber risk — Board identified as needing development, GRC team to co-facilitate. ISO 31000 recertification — Thabo Mokoena.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2025 identified training needs — priority matrix</span></div>
+      <div class="training-row">
+        <div class="tr-cat">Mandatory</div>
+        <div class="tr-body">
+          <div class="tr-title">FSCA CPD — KI compliance hours</div>
+          <div class="tr-desc">All 3 KIs (T. Mahlangu, Naledi Pieterse, Kagiso Dlamini) must meet annual CPD hours. Naledi's 2-hour shortfall is the priority. Booked Aug 2025.</div>
+        </div>
+        <span class="bdg bd">Urgent</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Mandatory</div>
+        <div class="tr-body">
+          <div class="tr-title">FICA annual refresher — all staff</div>
+          <div class="tr-desc">Annual obligation under FICA s43. Completed July 2025 for all GRC staff. 2 hours each. Certificates issued and filed.</div>
+        </div>
+        <span class="bdg bs">Done</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Technical</div>
+        <div class="tr-body">
+          <div class="tr-title">COFI Act awareness — compliance team</div>
+          <div class="tr-desc">Naledi Pieterse and T. Mahlangu attended FSCA COFI briefing Jul 2025. Awareness training for broader team planned Q4 2025 once draft regulations are clearer.</div>
+        </div>
+        <span class="bdg bs">Partly done</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Technical</div>
+        <div class="tr-body">
+          <div class="tr-title">ISO 31000 recertification — Thabo Mokoena</div>
+          <div class="tr-desc">3-year recertification required by IRM / IRMSA. 16-hour course booked September 2025. Cost R22,000 — approved in training budget.</div>
+        </div>
+        <span class="bdg bw">Booked</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Technical</div>
+        <div class="tr-body">
+          <div class="tr-title">ACAMS annual conference — Kagiso Dlamini</div>
+          <div class="tr-desc">Annual AML conference providing 8 CPD hours, typology updates, and FIC engagement. Registered for August 2025. Budget: R18,500.</div>
+        </div>
+        <span class="bdg bw">Registered</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Development</div>
+        <div class="tr-body">
+          <div class="tr-title">King IV governance workshop — full team</div>
+          <div class="tr-desc">Annual governance update for all 7 GRC staff. 4 hours each. Planned November 2025. IoDSA facilitator. Budget: R28,000. Counts as CPD for CISA members.</div>
+        </div>
+        <span class="bdg bn2">Planned</span>
+      </div>
+      <div class="training-row">
+        <div class="tr-cat">Development</div>
+        <div class="tr-body">
+          <div class="tr-title">RE5 exam — Risk Analyst 2</div>
+          <div class="tr-desc">Investment in succession pipeline. Risk Analyst 2 to begin RE5 study materials by Sep 2025. Exam targeted Q1 2026. Cost: R8,500 including study materials.</div>
+        </div>
+        <span class="bdg bn2">Planned</span>
+      </div>
+      <div class="training-row" style="border-bottom:none;">
+        <div class="tr-cat">Organisational</div>
+        <div class="tr-body">
+          <div class="tr-title">GRC platform system training — all team</div>
+          <div class="tr-desc">Training on new GRC platform (vendor TBC) required once platform is selected (Oct 2025) and implemented (Q2 2026). Budget provision: R45,000 for vendor-delivered training. To be incorporated into FY 2026 TNA.</div>
+        </div>
+        <span class="bdg bn2">FY 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING PACK -->
+<div id="hr-onboarding" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC onboarding pack — new hire template</div>
+      <div class="ps">Document H-06 · Owner: T. Mahlangu / HR · CEO approved · January 2025 · Ready for AML Analyst hire · Issued within 3 days of start date</div>
+    </div>
+    <span class="bdg bs">Current — ready for AML Analyst</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Onboarding pack contents — standard for all GRC hires</span></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">GRC programme overview document</div><div class="cds">Prepared by T. Mahlangu. Plain-language overview of the GRC programme, team structure, current priorities, and how the new hire's role fits into the programme. Updated each hire.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Signed employment contract and job description</div><div class="cds">Role-specific job description with competency framework, KPIs, reporting line, and remuneration structure. HR provides signed contract. GRC provides JD with specific GRC obligations.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">FSCA fit and proper requirements briefing (KI roles)</div><div class="cds">For MLCO, Compliance Officer, and Head of GRC roles only. Full briefing on FSCA fit and proper requirements, RE exam obligations, CPD requirements, and FSCA submission timelines. T. Mahlangu co-ordinates FSCA notification.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Group policy library — mandatory reading list</div><div class="cds">Curated list of policies the new hire must read and attest to within 30 days. Includes: Ethics Policy, Conflicts of Interest Policy, Whistle-blower Policy, IT Acceptable Use Policy, and their role-specific policies (e.g. FICA manual for MLCO).</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Current risk register — summary version</div><div class="cds">Top 12 risks from the Group Risk Register, highlighting any risks relevant to the new hire's role. Prepared by Thabo Mokoena. Helps new hire understand the risk landscape from day one.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Regulatory landscape briefing — role-specific</div><div class="cds">Prepared by Naledi Pieterse. Applicable regulations for the role explained in plain language. Key obligations, deadlines, and consequences of non-compliance highlighted. Reference to the regulatory universe register (C-02).</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Stakeholder map — GRC's key relationships</div><div class="cds">Internal: all Department Heads, CEO, CFO, CAE, Company Secretary. External: FSCA contact, SARB contact, FIC contact, Information Regulator, external auditors. With names, roles, and how GRC engages each.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">GRC meeting and reporting calendar</div><div class="cds">Full year calendar of GRC Committee meetings, Board/ARC meeting dates, regulatory submission deadlines, and recurring GRC programme activities. Provides immediate context on workload cycle.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Declaration forms — conflicts, ethics, F&amp;P</div><div class="cds">Conflicts of interest declaration, personal securities trading acknowledgement, ethics and conduct attestation, and (for KI roles) fit and proper self-declaration. All must be signed and returned to T. Mahlangu within 5 days of start date.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">CPD plan — tailored to role</div><div class="cds">First-year CPD plan showing required hours, applicable CPD body, planned activities, and budget. For AML Analyst: ACAMS enrolment within 3 months of start date included as a first-year objective.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">IT access, systems, and tools guide</div><div class="cds">GRC-specific systems access: risk register (Excel/SharePoint), policy library, compliance calendar, sanctions screening portal, goAML access (MLCO only). IT sets up access. GRC provides walk-through in first week.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">30/60/90-day objectives</div><div class="cds">Clear objectives for the new hire's first three months. 30 days: orientation and learning. 60 days: independent execution of core role tasks. 90 days: full role ownership and first performance check-in with T. Mahlangu.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">AML Analyst onboarding plan — ready to deploy</span></div>
+      <div class="onboard-phase">
+        <div class="op-title">Week 1 — orientation<span class="bdg bi">Days 1–5</span></div>
+        <div class="op-body">Day 1: T. Mahlangu welcome meeting, pack issued, systems access set up. Day 2: Kagiso Dlamini (MLCO) full programme briefing. Day 3: FICA regulatory framework briefing — Naledi Pieterse. Day 4: Risk register and current risk landscape — Thabo Mokoena. Day 5: Stakeholder introductions — meet all GRC team and key HOD contacts.</div>
+      </div>
+      <div class="onboard-phase">
+        <div class="op-title">Weeks 2–4 — deep learning<span class="bdg bi">Days 6–30</span></div>
+        <div class="op-body">Shadow Kagiso on CDD reviews, STR investigation, and sanctions screening. Read FICA manual and AML Programme (A-01 to A-10). Complete FICA mandatory training module. Submit all declarations to T. Mahlangu. Attend MLCO's monthly AML working group. Begin ACAMS study materials.</div>
+      </div>
+      <div class="onboard-phase">
+        <div class="op-title">Months 2–3 — supervised execution<span class="bdg bw">Days 31–90</span></div>
+        <div class="op-body">Handle CDD file reviews independently (supervised). Assist with transaction monitoring alert review. Support STR preparation under MLCO supervision. Register for ACAMS exam. Attend first GRC Committee meeting. First 60-day check-in with T. Mahlangu.</div>
+      </div>
+      <div class="onboard-phase" style="margin-bottom:0;">
+        <div class="op-title">Months 4–12 — full role ownership<span class="bdg bn2">Ongoing</span></div>
+        <div class="op-body">Full ownership of CDD backlog remediation. Independent sanctions alert resolution. CDD quality assurance. ACAMS exam target: month 10–12. Begin succession pathway discussions with Kagiso and T. Mahlangu.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAFFING ADEQUACY -->
+<div id="hr-adequacy" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Staffing adequacy assessment — FY 2025</div>
+      <div class="ps">Document H-07 · Owner: T. Mahlangu · ARC reviewed · January 2025 · Updated quarterly · FSCA expects "adequately resourced" compliance function · Current rating: Partially adequate</div>
+    </div>
+    <span class="bdg bw">Partially adequate — vacancy</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Regulatory basis for this assessment</div>
+      <div class="ad">The FSCA General Code of Conduct requires that a licensed FSP must ensure that its compliance function is "adequately resourced in terms of both human and financial resources" to discharge its obligations. The FAIS Act further requires that the MLCO role be performed by a sufficiently capable and dedicated individual. This assessment demonstrates to the FSCA that GRC resourcing is actively monitored and that any gaps are being addressed. It is presented to the ARC annually and updated on any material change to the GRC team.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Capacity assessment — workload vs headcount</span></div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">T. Mahlangu — Head of GRC</span><span style="font-family:var(--font-mono);">95% capacity</span></div>
+      <div class="pbw"><div class="pb pba" style="width:95%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Carrying strategic programme design plus daily oversight. GRC platform will automate ~30% of current workload from Q2 2026.</div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Kagiso Dlamini — MLCO (carrying AML Analyst duties)</span><span style="font-family:var(--font-mono);color:var(--color-text-danger);">110% capacity</span></div>
+      <div class="pbw"><div class="pb pbr" style="width:100%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-danger);margin-top:2px;">Over capacity — AML Analyst vacancy creating unsustainable load. Risk of error in STR/CDD work if maintained beyond Sep 2025.</div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Naledi Pieterse — Compliance Officer</span><span style="font-family:var(--font-mono);">88% capacity</span></div>
+      <div class="pbw"><div class="pb pbg" style="width:88%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Manageable. POPIA workstream adding load in Q3/Q4 2025. Regulatory change management adding incremental demand.</div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Thabo Mokoena — Risk Manager</span><span style="font-family:var(--font-mono);">82% capacity</span></div>
+      <div class="pbw"><div class="pb pbg" style="width:82%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Comfortable. Risk register and KRI programme well structured. Stress testing project adding Q3 load but manageable.</div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Sibongile Mthembu — Governance Analyst</span><span style="font-family:var(--font-mono);">75% capacity</span></div>
+      <div class="pbw"><div class="pb pbg" style="width:75%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Well within capacity. GRC platform transition will increase this role's workload as policy management is digitised from Q2 2026.</div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--color-text-secondary);">Risk Analysts (×2)</span><span style="font-family:var(--font-mono);">78% avg capacity</span></div>
+      <div class="pbw"><div class="pb pbg" style="width:78%;"></div></div>
+      <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px;">Comfortable. BU register support and KRI monitoring are core duties. RE5 study adding personal load for Analyst 2.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Adequacy rating — FSCA standard</span></div>
+      <div style="text-align:center;padding:1.5rem;background:var(--color-background-warning);border-radius:var(--border-radius-md);margin-bottom:1rem;">
+        <div style="font-size:11px;font-weight:500;color:var(--color-text-warning);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">Current adequacy rating</div>
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-warning);">Partially adequate</div>
+        <div style="font-size:11px;color:var(--color-text-warning);margin-top:6px;">MLCO at 110% capacity due to AML Analyst vacancy. Risk of FSCA adequacy concern if not resolved by Sep 2025.</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;background:var(--color-background-success);border-radius:var(--border-radius-md);">
+        <div style="font-size:11px;font-weight:500;color:var(--color-text-success);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:6px;">Target adequacy rating — Q4 2025</div>
+        <div style="font-size:28px;font-weight:500;color:var(--color-text-success);">Fully adequate</div>
+        <div style="font-size:11px;color:var(--color-text-success);margin-top:6px;">AML Analyst hired and in post. MLCO back within capacity. All KIs F&amp;P compliant.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Budget adequacy — FY 2025</span></div>
+      <div class="fld"><div class="fl">Personnel budget</div><div class="fv">R4.2M — approved including AML Analyst provision from Q3 2025</div></div>
+      <div class="fld"><div class="fl">Training budget</div><div class="fv">R280K — approved. YTD spend: R46K. Remaining: R234K for H2 activities.</div></div>
+      <div class="fld"><div class="fl">External advisory</div><div class="fv">R650K — approved for legal opinions, specialist advice, Deloitte interim provision</div></div>
+      <div class="fld"><div class="fl">Technology (current)</div><div class="fv">R180K — SharePoint, AML monitoring tool, screening database subscriptions</div></div>
+      <div class="fld"><div class="fl">GRC platform capital</div><div class="fv">R1.8M one-off — Board approved. Separate from opex budget.</div></div>
+      <div class="fld"><div class="fl">Total opex budget</div><div class="fv">R5.31M — approved by Board and CEO for FY 2025</div></div>
+      <div style="margin-top:12px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">Budget is adequate for the current team and planned activities. GRC programme budget increased 18% year-on-year to support programme maturity improvement objectives. No budget constraints impacting compliance function performance.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showHR(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('hr-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+<section id="about-this-portfolio" style="max-width:700px;margin:40px auto;padding:0 16px;font-family:Arial, Helvetica, sans-serif;color:#333;line-height:1.6;">
+  <h2 style="color:#1F3864;">About This Portfolio</h2>
+  <p>
+    This page is a self-directed learning project built to demonstrate practical GRC people
+    and HR capability design. "Group Holdings (Pty) Ltd" is a fictional company created for
+    this exercise — no real organization, board, executive, or employee is represented here.
+    T. Mahlangu, Thabo Mokoena, Kagiso Dlamini, and other individuals named throughout,
+    including the performance scorecard, workload commentary, and career development content,
+    are entirely fictional and do not describe any real person.
+  </p>
+  <p>
+    The job descriptions, CPD register, succession plan, performance scorecards, training
+    needs analysis, onboarding pack, and staffing adequacy assessment reflect independent
+    research into real GRC team structuring and HR practice, applied to a simulated
+    environment. This is not a role I have held, and none of the approvals, assessments, or
+    development plans shown represent actual employment or performance records.
+  </p>
+  <p style="font-weight:700;">Prepared by: Divan Gerber — Independent GRC Portfolio Project</p>
+</section>
